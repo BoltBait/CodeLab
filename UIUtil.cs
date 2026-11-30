@@ -128,8 +128,17 @@ namespace PdnCodeLab
             }
             else
             {
-                return ProcessUtil.TryExec("explorer.exe", new[] { "/select," + filePath }) != 0;
+                return TryExec("explorer.exe", ["/select,", filePath]) != 0;
             }
+        }
+
+        public static int TryExec(string fileName, IEnumerable<string> args)
+        {
+            ProcessStartInfo startInfo = new ProcessStartInfo(fileName, args);
+            startInfo.UseShellExecute = !Path.IsPathFullyQualified(fileName) || !Path.GetExtension(fileName).Equals(".exe", StringComparison.OrdinalIgnoreCase);
+            using Process process = Process.Start(startInfo)!;
+            process.WaitForExit();
+            return process.ExitCode;
         }
 
         internal static Image CreateDisabledImage(this Image normalImage)

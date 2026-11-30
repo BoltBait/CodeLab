@@ -620,7 +620,7 @@ namespace PdnCodeLab
                     {
                         WarningLabel.Visible = true;
                         Application.DoEvents();
-                        ProcessUtil.Exec(sfd.FileName, string.Empty);
+                        UIUtil.TryExec(sfd.FileName, Array.Empty<string>());
                         WarningLabel.Visible = false;
                         RichHelpContent.Rtf = File.ReadAllText(sfd.FileName);
                     }
